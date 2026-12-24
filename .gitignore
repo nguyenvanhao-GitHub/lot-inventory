@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+certificates/
+.env
+.env.local
+.env.production
+backups/
+*.log
+# next dev tự tạo lại file này
+web/AGENTS.md

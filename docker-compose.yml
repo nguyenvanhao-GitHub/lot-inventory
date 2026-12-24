@@ -1,0 +1,40 @@
+# PostgreSQL và RabbitMQ cho phát triển và test. Chỉ mở trên máy của bạn.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: lot_inventory
+    ports:
+      - '127.0.0.1:5440:5432'
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./docker/create-test-db.sql:/docker-entrypoint-initdb.d/10-test-db.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U app -d lot_inventory_test']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    # RabbitMQ lưu dữ liệu theo tên máy, nên tên phải cố định.
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: app
+      RABBITMQ_DEFAULT_PASS: app
+    ports:
+      - '127.0.0.1:5673:5672'
+      - '127.0.0.1:15673:15672' # Trang quản trị
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ['CMD', 'rabbitmq-diagnostics', '-q', 'check_port_connectivity']
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+volumes:
+  pg_data:
+  rabbitmq_data:

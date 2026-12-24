@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+
+/* Màu lấy từ nhà kho: sàn bê tông, kệ thép xanh, vạch vàng trên sàn. */
+@theme {
+  --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
+  --color-floor: #e9eceb;
+  --color-surface: #ffffff;
+  --color-ink: #16302b;
+  --color-muted: #55685f;
+  --color-line: #c5cdca;
+  --color-steel: #0b5d4e;
+  --color-steel-dark: #08473c;
+  --color-steel-soft: #d5e6e1;
+  --color-marking: #f2c230;
+  --color-danger: #b3261e;
+  --color-danger-soft: #f6dedb;
+}
+
+@layer base {
+  body {
+    background: var(--color-floor);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  h1 {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+  h2 {
+    @apply text-lg font-semibold;
+  }
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary {
+    outline-offset: 2px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-steel);
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+}
+
+@utility field {
+  @apply w-full min-h-11 rounded-sm border border-muted bg-surface px-3 py-2 text-base;
+}
+@utility link {
+  @apply font-medium text-steel underline decoration-line underline-offset-4 hover:decoration-steel;
+}
+
+/* Hàng hết hạn có thêm vạch chéo, để người khó phân biệt màu vẫn nhận ra. */
+@utility expired-box {
+  background: repeating-linear-gradient(135deg, var(--color-danger-soft) 0 6px, #eab8b3 6px 12px);
+}
+
+@media print {
+  @page {
+    margin: 8mm;
+  }
+  body {
+    background: #fff;
+  }
+}
